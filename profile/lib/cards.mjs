@@ -312,31 +312,7 @@ export function languages({ data, theme: t }) {
   return c;
 }
 
-// ------------------------------------------------------------------ 6 projects
-
-export function project({ theme: t }, p) {
-  const c = new Card({ w: 630, h: 210, theme: t, T: 12, title: `${p.name}: ${p.description} (${p.language}; ${p.tags.join(', ')})` });
-  const pop = c.anim('pop');
-  const rise = c.anim('rise');
-  // 2x2 squares as the repo icon.
-  [t.sq[2], t.sq[3], t.sq[3], t.sq[4]].forEach((col, i) => c.add(r(28 + (i % 2) * 11, 30 + Math.floor(i / 2) * 11, 9, 9, 2, col, `${pop} ${c.d(i * 0.08)}`)));
-  c.add(c.text(64, 48, truncate(p.name, 30), { size: 22, weight: 700, cls: `${rise} ${c.d(0.2)}` }));
-  wrap(p.description, Math.floor((630 - 56) / (15 * 0.6)), 3).forEach((line, i) =>
-    c.add(c.text(28, 90 + i * 23, line, { size: 15, fill: t.muted, cls: `${c.anim('fade')} ${c.d(0.4 + i * 0.1)}` })),
-  );
-  const y = 178;
-  c.add(`<g class="${pop} ${c.d(0.8)}">${r(28, y - 12, 13, 13, 3, t.sq[4])}</g>`, c.text(50, y, p.language, { size: 14, cls: `${c.anim('fade')} ${c.d(0.85)}` }));
-  let x = 50 + textWidth(p.language, 14) + 22;
-  p.tags.slice(0, 3).forEach((tag, i) => {
-    const w = textWidth(tag, 12) + 20;
-    if (x + w > 630 - 28) return;
-    c.add(`<g class="${pop} ${c.d(1.0 + i * 0.12)}">${r(x, y - 17, w, 24, 6, t.sq[0], '', `stroke="${t.border}"`)}${c.text(x + w / 2, y, tag, { size: 12, fill: t.text, anchor: 'middle' })}</g>`);
-    x += w + 8;
-  });
-  return c;
-}
-
-// ------------------------------------------------------------------ 7 links
+// ------------------------------------------------------------------ 6 links
 
 export function link({ theme: t }, l) {
   const c = new Card({ w: 300, h: 80, theme: t, T: 10, title: `${l.label}: ${l.handle}` });

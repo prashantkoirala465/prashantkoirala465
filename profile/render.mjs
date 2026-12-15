@@ -26,31 +26,16 @@ export async function plan() {
       { file: 'stats', build: cards.stats, alt: `GitHub stats${s}: ${data.totals.commits} commits, ${data.totals.pullRequests} pull requests, ${data.totals.issues} issues, ${data.totals.stars} stars, ${data.totals.repos} repos`, width: '49%' },
       { file: 'languages', build: cards.languages, alt: `Languages${s}: ${data.languages.map((l) => `${l.name} ${l.squares}%`).join(', ')}`, width: '49%' },
     ],
-    ...pairs(
-      config.projects.map((p, i) => ({
-        file: `project-${i + 1}`,
-        build: (c) => cards.project(c, p),
-        alt: `${p.name}: ${p.description}`,
-        width: '49%',
-        href: p.url,
-      })),
-    ),
     config.links.map((l, i) => ({ file: `link-${i + 1}`, build: (c) => cards.link(c, l), alt: `${l.label}: ${l.handle}`, width: '23%', href: l.url })),
   ];
   return { config, ctx, rows };
-}
-
-function pairs(list) {
-  const out = [];
-  for (let i = 0; i < list.length; i += 2) out.push(list.slice(i, i + 2));
-  return out;
 }
 
 async function main() {
   const { config, ctx, rows } = await plan();
   const dir = here('./cards/');
   await mkdir(dir, { recursive: true });
-  // Start clean so removed projects or links don't leave old files behind.
+  // Start clean so removed cards or links don't leave old files behind.
   for (const f of await readdir(dir)) if (f.endsWith('.svg')) await rm(new URL(f, dir));
 
   let count = 0;

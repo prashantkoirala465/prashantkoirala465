@@ -36,37 +36,6 @@
     { "name": "Figma", "icon": "figma" }
   ],
 
-  "projects": [
-    {
-      "name": "yatayat-vision",
-      "url": "https://github.com/prashantkoirala465/yatayat-vision",
-      "description": "Computer vision for Nepal traffic: tracks vehicles, estimates speed, reads plates and flags violations into a review dashboard.",
-      "language": "Python",
-      "tags": ["computer vision", "ML"]
-    },
-    {
-      "name": "the-line-studio",
-      "url": "https://github.com/prashantkoirala465/the-line-studio",
-      "description": "A high-fidelity, animation-heavy Next.js recreation of The Line Studio's interactive web experience.",
-      "language": "TypeScript",
-      "tags": ["Next.js", "motion", "WebGL"]
-    },
-    {
-      "name": "AlgoLab",
-      "url": "https://github.com/prashantkoirala465/AlgoLab",
-      "description": "Learn algorithms through step-by-step visualizations, real code and quizzes.",
-      "language": "TypeScript",
-      "tags": ["education", "visualization"]
-    },
-    {
-      "name": "Recona",
-      "url": "https://github.com/prashantkoirala465/Recona",
-      "description": "A terminal-based local network scanner and device profiler.",
-      "language": "Go",
-      "tags": ["CLI", "networking", "TUI"]
-    }
-  ],
-
   "links": [
     { "label": "Donate", "handle": "buymemomo.com/prashantkoirala", "url": "https://buymemomo.com/prashantkoirala", "icon": "heart" },
     { "label": "LinkedIn", "handle": "in/prashantkoirala", "url": "https://www.linkedin.com/in/prashantkoirala/", "icon": "linkedin", "fallback": "person" },
