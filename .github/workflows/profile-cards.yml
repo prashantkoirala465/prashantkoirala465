@@ -1,0 +1,54 @@
+name: profile-cards
+
+on:
+  schedule:
+    - cron: "17 3 * * *" # every day, 03:17 UTC
+  workflow_dispatch: # by hand, from the Actions tab
+  push:
+    branches: [main]
+    paths:
+      - "profile/**"
+      - "!profile/cards/**"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: profile-cards
+  cancel-in-progress: false
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install
+        run: npm ci
+
+      - name: Fetch GitHub data
+        run: node profile/fetch.mjs
+        env:
+          # The built-in token works while your profile is public. If you make
+          # it private, add a personal access token as PROFILE_TOKEN.
+          GITHUB_TOKEN: ${{ secrets.PROFILE_TOKEN || secrets.GITHUB_TOKEN }}
+
+      - name: Render cards
+        run: node profile/render.mjs
+
+      - name: Commit if anything changed
+        run: |
+          git add profile/cards README.md
+          if git diff --cached --quiet; then
+            echo "Cards are already up to date."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore: refresh profile cards"
+          git push

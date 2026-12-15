@@ -1,0 +1,100 @@
+{
+  "username": "prashantkoirala465",
+  "name": "PRASHANT",
+  "fullName": "Prashant Koirala",
+  "role": "Software engineer who builds and ships end-to-end products",
+  "location": "Kathmandu, Nepal",
+
+  "photo": {
+    "file": "photo.png",
+    "crop": { "left": 60, "top": 30, "size": 350 }
+  },
+
+  "about": [
+    { "message": "feat: building omarchy-macos, Omarchy's tiling workflow made native for macOS", "date": "today" },
+    { "message": "learn: ML pipelines with group-aware cross-validation and random forests", "date": "this week" },
+    { "message": "ship: omarchy, my one-command Omarchy setup for Apple Silicon Macs", "date": "last month" },
+    { "message": "init: first commit on GitHub", "date": "2021" }
+  ],
+
+  "stack": [
+    { "name": "TypeScript", "icon": "typescript" },
+    { "name": "JavaScript", "icon": "javascript" },
+    { "name": "Python", "icon": "python" },
+    { "name": "Go", "icon": "go" },
+    { "name": "C++", "icon": "cplusplus" },
+    { "name": "C#", "icon": "csharp", "fallback": "code" },
+    { "name": "Swift", "icon": "swift" },
+    { "name": "React", "icon": "react" },
+    { "name": "Next.js", "icon": "nextdotjs" },
+    { "name": "Three.js", "icon": "threedotjs" },
+    { "name": "GSAP", "icon": "gsap" },
+    { "name": "Tailwind", "icon": "tailwindcss" },
+    { "name": "Node.js", "icon": "nodedotjs" },
+    { "name": "Django", "icon": "django" },
+    { "name": "PostgreSQL", "icon": "postgresql" },
+    { "name": "Figma", "icon": "figma" }
+  ],
+
+  "projects": [
+    {
+      "name": "yatayat-vision",
+      "url": "https://github.com/prashantkoirala465/yatayat-vision",
+      "description": "Computer vision for Nepal traffic: tracks vehicles, estimates speed, reads plates and flags violations into a review dashboard.",
+      "language": "Python",
+      "tags": ["computer vision", "ML"]
+    },
+    {
+      "name": "the-line-studio",
+      "url": "https://github.com/prashantkoirala465/the-line-studio",
+      "description": "A high-fidelity, animation-heavy Next.js recreation of The Line Studio's interactive web experience.",
+      "language": "TypeScript",
+      "tags": ["Next.js", "motion", "WebGL"]
+    },
+    {
+      "name": "AlgoLab",
+      "url": "https://github.com/prashantkoirala465/AlgoLab",
+      "description": "Learn algorithms through step-by-step visualizations, real code and quizzes.",
+      "language": "TypeScript",
+      "tags": ["education", "visualization"]
+    },
+    {
+      "name": "Recona",
+      "url": "https://github.com/prashantkoirala465/Recona",
+      "description": "A terminal-based local network scanner and device profiler.",
+      "language": "Go",
+      "tags": ["CLI", "networking", "TUI"]
+    }
+  ],
+
+  "links": [
+    { "label": "Donate", "handle": "buymemomo.com/prashantkoirala", "url": "https://buymemomo.com/prashantkoirala", "icon": "heart" },
+    { "label": "LinkedIn", "handle": "in/prashantkoirala", "url": "https://www.linkedin.com/in/prashantkoirala/", "icon": "linkedin", "fallback": "person" },
+    { "label": "Website", "handle": "prashantkoirala.info.np", "url": "https://prashantkoirala.info.np", "icon": "globe" },
+    { "label": "Email", "handle": "prashantkoirala465@gmail.com", "url": "mailto:prashantkoirala465@gmail.com", "icon": "mail" }
+  ],
+
+  "languages": {
+    "exclude": ["Jupyter Notebook", "Cython"],
+    "max": 5
+  },
+
+  "colors": {
+    "light": {
+      "background": "#F5FBF6",
+      "border": "#CFE6D5",
+      "text": "#0B2213",
+      "muted": "#4A6B53",
+      "squares": ["#E1EFE4", "#9BE9A8", "#40C463", "#30A14E", "#216E39"],
+      "highlight": "#8A5A00"
+    },
+    "dark": {
+      "background": "#07110A",
+      "border": "#173A22",
+      "text": "#C9F7D3",
+      "muted": "#5E9A6C",
+      "squares": ["#132C1C", "#0E4429", "#006D32", "#26A641", "#39D353"],
+      "highlight": "#F2C14E"
+    }
+  }
+}
