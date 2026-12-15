@@ -15,15 +15,18 @@ function img(file, alt, width, mode, base) {
 
 /** rows: arrays of { file, alt, width, href? } */
 export function layout(rows, mode = 'auto', base = '') {
+  // No whitespace between cards in a row (a space would push 50% + 50% past
+  // 100%), and no blank lines anywhere, so GitHub keeps this as one HTML block
+  // instead of wrapping each row in a paragraph with its own margins.
   const lines = rows.map((row) =>
     row
       .map((c) => {
         const pic = img(c.file, c.alt, c.width, mode, base);
         return c.href ? `<a href="${esc(c.href)}">${pic}</a>` : pic;
       })
-      .join('\n'),
+      .join(''),
   );
-  return `<div align="center">\n\n${lines.join('\n\n')}\n\n</div>`;
+  return `<div align="center">\n${lines.join('\n')}\n</div>`;
 }
 
 export function readme(rows) {

@@ -7,6 +7,7 @@ import { loadData } from './lib/data.mjs';
 import { makeTheme } from './lib/palette.mjs';
 import { photoLevels } from './lib/photo.mjs';
 import { readme } from './lib/readme.mjs';
+import { ROW_GAP, slot } from './lib/svg.mjs';
 
 const here = (p) => new URL(p, import.meta.url);
 
@@ -17,17 +18,25 @@ export async function plan() {
   const ctx = { config, data, photo };
   const s = data.sample ? ' (sample data)' : '';
 
-  // Each entry: file name, builder, alt text, README width, optional link.
+  // Each row is a list of cards: file name, builder, alt text, optional link.
+  // A row is always the full README width; its cards split it equally.
   const rows = [
-    [{ file: 'header', build: cards.header, alt: `${config.fullName}: ${config.role}. Based in ${config.location}.`, width: '100%' }],
-    [{ file: 'about', build: cards.about, alt: `About: ${config.about.map((a) => `${a.message} (${a.date})`).join('. ')}`, width: '100%' }],
-    [{ file: 'stack', build: cards.stack, alt: `Stack: ${config.stack.map((x) => x.name).join(', ')}`, width: '100%' }],
+    [{ file: 'header', build: cards.header, alt: `${config.fullName}: ${config.role}. Based in ${config.location}.` }],
+    [{ file: 'about', build: cards.about, alt: `About: ${config.about.map((a) => `${a.message} (${a.date})`).join('. ')}` }],
+    [{ file: 'stack', build: cards.stack, alt: `Stack: ${config.stack.map((x) => x.name).join(', ')}` }],
     [
-      { file: 'stats', build: cards.stats, alt: `GitHub stats${s}: ${data.totals.commits} commits, ${data.totals.pullRequests} pull requests, ${data.totals.issues} issues, ${data.totals.stars} stars, ${data.totals.repos} repos`, width: '49%' },
-      { file: 'languages', build: cards.languages, alt: `Languages${s}: ${data.languages.map((l) => `${l.name} ${l.squares}%`).join(', ')}`, width: '49%' },
+      { file: 'stats', build: cards.stats, alt: `GitHub stats${s}: ${data.totals.commits} commits, ${data.totals.pullRequests} pull requests, ${data.totals.issues} issues, ${data.totals.stars} stars, ${data.totals.repos} repos` },
+      { file: 'languages', build: cards.languages, alt: `Languages${s}: ${data.languages.map((l) => `${l.name} ${l.squares}%`).join(', ')}` },
     ],
-    config.links.map((l, i) => ({ file: `link-${i + 1}`, build: (c) => cards.link(c, l), alt: `${l.label}: ${l.handle}`, width: '23%', href: l.url })),
+    config.links.map((l, i) => ({ file: `link-${i + 1}`, build: (c) => cards.link(c, l), alt: `${l.label}: ${l.handle}`, href: l.url })),
   ];
+  rows.forEach((row, r) =>
+    row.forEach((card, i) => {
+      card.width = `${100 / row.length}%`;
+      // Each card's slot in its row, plus the gap under every row but the last.
+      card.layout = { ...slot(i, row.length), padBottom: r < rows.length - 1 ? ROW_GAP : 0 };
+    }),
+  );
   return { config, ctx, rows };
 }
 
@@ -42,7 +51,7 @@ async function main() {
   for (const mode of ['light', 'dark']) {
     const theme = makeTheme(config.colors, mode);
     for (const card of rows.flat()) {
-      const svg = await card.build({ ...ctx, theme }).render();
+      const svg = await Object.assign(card.build({ ...ctx, theme }), card.layout).render();
       await writeFile(new URL(`${card.file}-${mode}.svg`, dir), svg);
       count++;
     }

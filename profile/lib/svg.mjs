@@ -21,6 +21,19 @@ async function fontData(weight, chars) {
   return b64;
 }
 
+// Layout: every README row is exactly FULL units wide. Cards that share a row
+// are drawn on a FULL/n wide canvas with the frame shifted inside it, so the
+// gaps between cards are part of the SVGs and the outer edges line up.
+export const FULL = 1280;
+export const GAP = 16;
+// Extra space under each row. GitHub already leaves a few pixels below inline
+// images (the text line's descent), so this tops it up to roughly match GAP.
+export const ROW_GAP = 7;
+/** Frame width of a card that shares a row with n - 1 others. */
+export const cellWidth = (n) => (FULL - (n - 1) * GAP) / n;
+/** Canvas width and frame offset for the i-th of n cards in a row. */
+export const slot = (i, n) => ({ canvasW: FULL / n, offsetX: (i * GAP) / n });
+
 /** JetBrains Mono advance width is 600/1000 em. */
 export const textWidth = (str, size) => String(str).length * size * 0.6;
 
@@ -41,6 +54,10 @@ export class Card {
     this.css = [];
     this.frameWidth = 1.5;
     this.frameColor = null; // null = theme border
+    // Set by render.mjs: canvas size and where the frame sits inside it.
+    this.canvasW = w;
+    this.offsetX = 0;
+    this.padBottom = 0;
     this.chars = { 400: new Set(), 700: new Set() };
     this.keyframes = new Map();
     this.delays = new Set();
@@ -159,13 +176,19 @@ export class Card {
       ...delays,
       '@media (prefers-reduced-motion:reduce){*{animation:none!important}}',
     ].join('');
+    const W = round(this.canvasW);
+    const H = this.h + this.padBottom;
+    const fw = this.frameWidth;
+    const shifted = this.offsetX !== 0;
     return [
-      `<svg xmlns="http://www.w3.org/2000/svg" width="${this.w}" height="${this.h}" viewBox="0 0 ${this.w} ${this.h}" role="img" aria-labelledby="t">`,
+      `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-labelledby="t">`,
       `<title id="t">${esc(this.title)}</title>`,
       `<style>${css}</style>`,
+      shifted ? `<g transform="translate(${round(this.offsetX)} 0)">` : '',
       this.defs.length ? `<defs>${this.defs.join('')}</defs>` : '',
-      `<rect x="${this.frameWidth / 2}" y="${this.frameWidth / 2}" width="${this.w - this.frameWidth}" height="${this.h - this.frameWidth}" rx="16" fill="${t.bg}" stroke="${this.frameColor ?? t.border}" stroke-width="${this.frameWidth}"/>`,
+      `<rect x="${fw / 2}" y="${fw / 2}" width="${this.w - fw}" height="${this.h - fw}" rx="16" fill="${t.bg}" stroke="${this.frameColor ?? t.border}" stroke-width="${fw}"/>`,
       ...this.parts,
+      shifted ? '</g>' : '',
       '</svg>',
     ].join('\n');
   }

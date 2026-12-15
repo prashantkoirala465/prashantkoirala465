@@ -2,7 +2,7 @@
 // Rule of thumb: animation classes go on elements without a transform
 // attribute (CSS transforms would replace it), so icons get a wrapping <g>.
 
-import { Card, textWidth } from './svg.mjs';
+import { Card, cellWidth, textWidth } from './svg.mjs';
 import { pixelWord } from './font5x7.mjs';
 import { icon } from './icons.mjs';
 import { GRID } from './photo.mjs';
@@ -229,7 +229,7 @@ export function stats({ data, theme: t }) {
     ['repos', v.repos],
   ];
   const c = new Card({
-    w: 630,
+    w: cellWidth(2),
     h: 400,
     theme: t,
     T: 12,
@@ -245,7 +245,7 @@ export function stats({ data, theme: t }) {
   const maxLog = Math.log10(Math.max(...towers.map(([, n]) => n)) + 1) || 1;
   const rowsFor = (n) => (n <= 0 ? 0 : Math.max(1, Math.round((MAXR * Math.log10(n + 1)) / maxLog)));
   const base = 322;
-  const span = 550 / towers.length;
+  const span = (c.w - 80) / towers.length;
   const drop = c.anim('drop');
   const pop = c.anim('pop');
   towers.forEach(([label, n], ti) => {
@@ -266,7 +266,7 @@ export function stats({ data, theme: t }) {
       c.text(cx, base + 28, label, { size: 14, fill: t.muted, anchor: 'middle', cls: `${c.anim('fade')} ${c.d(t0)}` }),
     );
   });
-  c.add(c.text(630 - 28, 400 - 22, 'all time · log scale', { size: 12, fill: t.muted, anchor: 'end' }));
+  c.add(c.text(c.w - 28, 400 - 22, 'all time · log scale', { size: 12, fill: t.muted, anchor: 'end' }));
   return c;
 }
 
@@ -275,7 +275,7 @@ export function stats({ data, theme: t }) {
 export function languages({ data, theme: t }) {
   const langs = data.languages;
   const c = new Card({
-    w: 630,
+    w: cellWidth(2),
     h: 400,
     theme: t,
     T: 13,
@@ -301,28 +301,30 @@ export function languages({ data, theme: t }) {
     const y = gy + 22 + i * 38;
     c.add(
       `<g class="${rise} ${c.d(0.4 + i * 0.15)}">${r(lx, y - 13, 14, 14, 3, color(l, i))}${c.text(lx + 26, y, truncate(l.name, 16), { size: 16 })}${c.text(
-        630 - 40,
+        c.w - 40,
         y,
         `${l.squares}%`,
         { size: 16, weight: 700, anchor: 'end' },
       )}</g>`,
     );
   });
-  c.add(c.text(630 - 28, 400 - 22, `1 square = 1% · ${data.repoCount} public repos`, { size: 12, fill: t.muted, anchor: 'end' }));
+  c.add(c.text(c.w - 28, 400 - 22, `1 square = 1% · ${data.repoCount} public repos`, { size: 12, fill: t.muted, anchor: 'end' }));
   return c;
 }
 
 // ------------------------------------------------------------------ 6 links
 
 export function link({ theme: t }, l) {
-  const c = new Card({ w: 300, h: 80, theme: t, T: 10, title: `${l.label}: ${l.handle}` });
+  const c = new Card({ w: cellWidth(4), h: 136, theme: t, T: 10, title: `${l.label}: ${l.handle}` });
   if (l.highlight) {
     c.frameColor = t.highlight;
     c.frameWidth = 2.5;
   }
-  const logo = icon(l.icon, { x: 24, y: 25, size: 30, color: l.highlight ? t.highlight : t.sq[4], fallback: l.fallback });
-  c.add(`<g class="${c.anim('pop')} ${c.d(0.1)}">${r(16, 17, 46, 46, 9, t.sq[0])}</g>`, `<g class="${c.anim('pop')} ${c.d(0.25)}">${logo.svg}</g>`);
-  c.add(c.text(76, 38, l.label, { size: 18, weight: 700, cls: `${c.anim('rise')} ${c.d(0.35)}` }));
-  c.add(c.text(76, 59, truncate(l.handle, 29), { size: 12, fill: t.muted, cls: `${c.anim('fade')} ${c.d(0.5)}` }));
+  const color = l.highlight ? t.highlight : t.sq[4];
+  const logo = icon(l.icon, { x: 31, y: 31, size: 34, color, fallback: l.fallback });
+  c.add(`<g class="${c.anim('pop')} ${c.d(0.1)}">${r(20, 20, 56, 56, 12, t.sq[0])}</g>`, `<g class="${c.anim('pop')} ${c.d(0.25)}">${logo.svg}</g>`);
+  c.add(c.text(92, 57, truncate(l.label, Math.floor((c.w - 92 - 48) / 14.4)), { size: 24, weight: 700, cls: `${c.anim('rise')} ${c.d(0.35)}` }));
+  c.add(c.text(c.w - 22, 57, '->', { size: 20, fill: t.accent, anchor: 'end', cls: `${c.anim('fade')} ${c.d(0.45)}` }));
+  c.add(c.text(20, 112, truncate(l.handle, Math.floor((c.w - 40) / 8.4)), { size: 14, fill: t.muted, cls: `${c.anim('fade')} ${c.d(0.5)}` }));
   return c;
 }

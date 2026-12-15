@@ -26,9 +26,10 @@ async function page() {
   body{margin:0;font:14px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;display:flex;flex-wrap:wrap;min-height:100vh}
   section{flex:1 1 ${README_WIDTH + 80}px;padding:24px 0 48px;display:flex;flex-direction:column;align-items:center}
   h2{font-weight:600;font-size:13px;letter-spacing:.08em;text-transform:uppercase;opacity:.6;margin:0 0 12px}
-  article{box-sizing:content-box;width:${README_WIDTH}px;padding:24px;border:1px solid;border-radius:6px}
+  article{box-sizing:content-box;width:${README_WIDTH}px;padding:24px;border:1px solid;border-radius:6px;
+    font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans",Helvetica,Arial,sans-serif}
   article div[align=center]{text-align:center}
-  img{max-width:100%;vertical-align:middle;margin:2px 0}
+  img{max-width:100%;box-sizing:content-box}
 </style></head><body>
 ${pane('light', '#ffffff', '#1f2328', '#d1d9e0')}
 ${pane('dark', '#0d1117', '#f0f6fc', '#3d444d')}
