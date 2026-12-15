@@ -26,8 +26,6 @@ export async function plan() {
       { file: 'stats', build: cards.stats, alt: `GitHub stats${s}: ${data.totals.commits} commits, ${data.totals.pullRequests} pull requests, ${data.totals.issues} issues, ${data.totals.stars} stars, ${data.totals.repos} repos`, width: '49%' },
       { file: 'languages', build: cards.languages, alt: `Languages${s}: ${data.languages.map((l) => `${l.name} ${l.squares}%`).join(', ')}`, width: '49%' },
     ],
-    [{ file: 'streak', build: cards.streak, alt: `${data.calendar.total} contributions in the last year${s}; current streak ${data.streaks.current.length} days, longest streak ${data.streaks.longest.length} days`, width: '100%' }],
-    [{ file: 'projects', build: cards.projectsHeading, alt: 'Projects', width: '100%' }],
     ...pairs(
       config.projects.map((p, i) => ({
         file: `project-${i + 1}`,
@@ -38,7 +36,6 @@ export async function plan() {
       })),
     ),
     config.links.map((l, i) => ({ file: `link-${i + 1}`, build: (c) => cards.link(c, l), alt: `${l.label}: ${l.handle}`, width: '23%', href: l.url })),
-    [{ file: 'footer', build: cards.footer, alt: 'git push origin main: Everything up-to-date', width: '100%' }],
   ];
   return { config, ctx, rows };
 }

@@ -24,23 +24,6 @@ export function rng(seedText) {
 
 export const fmt = (n) => Number(n).toLocaleString('en-US');
 
-const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-export const monthName = (i) => MONTHS[i];
-
-/** "2026-03-04" -> "Mar 4, 2026" (dates are calendar days, so parse as UTC). */
-export function fmtDate(iso, { year = true } = {}) {
-  const d = new Date(`${iso}T00:00:00Z`);
-  const s = `${MONTHS[d.getUTCMonth()]} ${d.getUTCDate()}`;
-  return year ? `${s}, ${d.getUTCFullYear()}` : s;
-}
-
-export function fmtRange(a, b) {
-  if (!a) return '';
-  if (a === b) return fmtDate(a);
-  const sameYear = a.slice(0, 4) === b.slice(0, 4);
-  return `${fmtDate(a, { year: !sameYear })} - ${fmtDate(b)}`;
-}
-
 /** Greedy word wrap by character count (the font is monospace). */
 export function wrap(text, maxChars, maxLines = Infinity) {
   const words = String(text).split(/\s+/).filter(Boolean);

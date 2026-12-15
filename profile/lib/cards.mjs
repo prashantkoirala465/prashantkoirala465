@@ -6,7 +6,7 @@ import { Card, textWidth } from './svg.mjs';
 import { pixelWord } from './font5x7.mjs';
 import { icon } from './icons.mjs';
 import { GRID } from './photo.mjs';
-import { fmt, fmtRange, monthName, rng, round, shortHash, truncate, wrap } from './util.mjs';
+import { fmt, rng, round, shortHash, truncate, wrap } from './util.mjs';
 
 const r = (x, y, w, h, rx, fill, cls = '', extra = '') =>
   `<rect x="${round(x)}" y="${round(y)}" width="${round(w)}" height="${round(h)}" rx="${rx}"${fill ? ` fill="${fill}"` : ''}${cls ? ` class="${cls}"` : ''}${extra ? ` ${extra}` : ''}/>`;
@@ -312,105 +312,7 @@ export function languages({ data, theme: t }) {
   return c;
 }
 
-// ------------------------------------------------------------------ 6 streak
-
-export function streak({ data, theme: t }) {
-  const cal = data.calendar;
-  const { longest, current } = data.streaks;
-  const c = new Card({
-    w: 1280,
-    h: 320,
-    theme: t,
-    T: 14,
-    title:
-      `${fmt(cal.total)} contributions in the last year${data.sample ? ' (sample data)' : ''}. ` +
-      `Current streak ${current.length} days. Longest streak ${longest.length} days${longest.start ? ` (${fmtRange(longest.start, longest.end)})` : ''}.`,
-  });
-  c.add(c.titleRow('contributions'), c.sampleBadge(data.sample, { x: 840 }));
-
-  const P = 15;
-  const S = 12;
-  const gx = 40;
-  const gy = 92;
-  const pop = c.anim('pop');
-  const fade = c.anim('fade');
-
-  // Month labels where a new month starts in the top row.
-  const starts = [];
-  for (const cell of cal.cells) {
-    if (cell.row !== 0 && cell.col !== 0) continue;
-    const m = new Date(`${cell.date}T00:00:00Z`).getUTCMonth();
-    if (!starts.length || starts.at(-1).m !== m) starts.push({ col: cell.col, m });
-  }
-  // Drop the first label if the next one starts too close to fit both.
-  if (starts.length > 1 && starts[1].col - starts[0].col < 3) starts.shift();
-  const labels = starts.filter((s) => s.col < cal.cols - 2).map((s) => c.text(gx + s.col * P, gy - 10, monthName(s.m), { size: 12, fill: t.muted }));
-  c.add(`<g class="${fade} ${c.d(0.1)}">${labels.join('')}</g>`);
-
-  c.add(emptyGrid(c, 'cg', gx, gy, cal.cols, 7, P, S, 2.5));
-  const cells = cal.cells
-    .filter((d) => d.level > 0)
-    .map((d) => r(gx + d.col * P, gy + d.row * P, S, S, 2.5, t.sq[d.level], `${pop} ${c.d(d.col * 0.028 + d.row * 0.01)}`));
-  c.add(`<g>${cells.join('')}</g>`);
-
-  // Then the longest streak lights up one day at a time.
-  const inStreak = cal.cells.filter((d) => longest.start && d.date >= longest.start && d.date <= longest.end);
-  const stepT = Math.min(0.12, 3 / Math.max(1, inStreak.length));
-  const lightT = 1.9;
-  const glow = inStreak.map(
-    (d, i) =>
-      `<g class="${pop} ${c.d(lightT + i * stepT)}">${r(gx + d.col * P - 1.5, gy + d.row * P - 1.5, S + 3, S + 3, 3.5, t.highlight, '', `stroke="${t.text}" stroke-opacity=".35" stroke-width="1"`)}</g>`,
-  );
-  c.add(`<g>${glow.join('')}</g>`);
-
-  // Legend under the graph.
-  const ly = gy + 7 * P + 26;
-  const legend = [c.text(gx, ly, 'Less', { size: 12, fill: t.muted })];
-  [0, 1, 2, 3, 4].forEach((lv, i) => legend.push(r(gx + 40 + i * 16, ly - 11, 12, 12, 2.5, t.sq[lv])));
-  legend.push(c.text(gx + 40 + 5 * 16 + 4, ly, 'More', { size: 12, fill: t.muted }));
-  const kx = gx + 40 + 5 * 16 + 60;
-  legend.push(r(kx, ly - 12.5, 15, 15, 3.5, t.highlight, '', `stroke="${t.text}" stroke-opacity=".35" stroke-width="1"`));
-  const outside = longest.length > 0 && inStreak.length === 0;
-  legend.push(c.text(kx + 24, ly, outside ? 'longest streak (before this year)' : 'longest streak', { size: 12, fill: t.muted }));
-  c.add(`<g class="${fade} ${c.d(0.6)}">${legend.join('')}</g>`);
-
-  // Numbers on the right.
-  const sx = 880;
-  c.add(`<path d="M${sx - 24} 70 V${320 - 40}" stroke="${t.border}" stroke-width="1.5"/>`);
-  const rise = c.anim('rise');
-  const block = (y, big, unit, label, sub, d) =>
-    `<g class="${rise} ${c.d(d)}">${c.text(sx, y, big, { size: 30, weight: 700, fill: t.accentStrong })}${c.text(sx + textWidth(`${big} `, 30), y, unit, {
-      size: 16,
-      fill: t.text,
-    })}${c.text(sx, y + 22, label, { size: 13, fill: t.muted })}${sub ? c.text(sx, y + 40, sub, { size: 12, fill: t.muted }) : ''}</g>`;
-  const days = (n) => (n === 1 ? 'day' : 'days');
-  c.add(
-    block(92, fmt(cal.total), 'contributions', 'in the last year', fmtRange(cal.from, cal.to), 0.4),
-    block(176, String(current.length), days(current.length), 'current streak', current.start ? fmtRange(current.start, current.end) : 'no active streak', 0.6),
-    block(260, String(longest.length), days(longest.length), 'longest streak', longest.start ? fmtRange(longest.start, longest.end) : '', 0.8),
-  );
-  return c;
-}
-
-// ------------------------------------------------------------------ 7 projects
-
-export function projectsHeading({ config, theme: t }) {
-  const c = new Card({ w: 1280, h: 110, theme: t, T: 12, title: 'Projects' });
-  c.add(c.titleRow('projects'));
-  c.add(
-    c.text(28, 80, '$', { size: 22, fill: t.accent, cls: `${c.anim('fade')} ${c.d(0.15)}` }),
-    c.text(28 + textWidth('$ ', 22), 80, 'ls ~/projects', { size: 22, weight: 700, cls: `${c.anim('rise')} ${c.d(0.2)}` }),
-  );
-  const pop = c.anim('pop');
-  const n = config.projects.length;
-  for (let i = 0; i < 4 * 3; i++) {
-    const col = i % 4;
-    const row = Math.floor(i / 4);
-    const on = col < n && row === 1;
-    c.add(r(1280 - 40 - (4 - col) * 22 + 4, 32 + row * 22, 16, 16, 3, on ? t.sq[1 + col] : t.sq[0], on ? `${pop} ${c.d(0.4 + col * 0.15)}` : ''));
-  }
-  return c;
-}
+// ------------------------------------------------------------------ 6 projects
 
 export function project({ theme: t }, p) {
   const c = new Card({ w: 630, h: 210, theme: t, T: 12, title: `${p.name}: ${p.description} (${p.language}; ${p.tags.join(', ')})` });
@@ -434,7 +336,7 @@ export function project({ theme: t }, p) {
   return c;
 }
 
-// ------------------------------------------------------------------ 8 links
+// ------------------------------------------------------------------ 7 links
 
 export function link({ theme: t }, l) {
   const c = new Card({ w: 300, h: 80, theme: t, T: 10, title: `${l.label}: ${l.handle}` });
@@ -446,56 +348,5 @@ export function link({ theme: t }, l) {
   c.add(`<g class="${c.anim('pop')} ${c.d(0.1)}">${r(16, 17, 46, 46, 9, t.sq[0])}</g>`, `<g class="${c.anim('pop')} ${c.d(0.25)}">${logo.svg}</g>`);
   c.add(c.text(76, 38, l.label, { size: 18, weight: 700, cls: `${c.anim('rise')} ${c.d(0.35)}` }));
   c.add(c.text(76, 59, truncate(l.handle, 29), { size: 12, fill: t.muted, cls: `${c.anim('fade')} ${c.d(0.5)}` }));
-  return c;
-}
-
-// ------------------------------------------------------------------ 9 footer
-
-export function footer({ config, theme: t }) {
-  const c = new Card({ w: 1280, h: 210, theme: t, T: 12, title: 'git push origin main: Everything up-to-date' });
-  c.add(c.titleRow('push'));
-  const cmd = 'git push origin main';
-  const N = cmd.length;
-  const typeStart = 0.3;
-  const per = 0.05;
-  const x0 = 28 + textWidth('$ ', 20);
-  // Typing: a background-coloured cover shrinks to the right one character at a time.
-  const type = c.key(
-    'k-type',
-    [
-      [0, 'transform:scaleX(1)'],
-      [typeStart, `transform:scaleX(1);animation-timing-function:steps(${N},end)`],
-      [typeStart + N * per, 'transform:scaleX(0)'],
-      [c.outAt, 'transform:scaleX(0)'],
-      [c.outAt + 0.01, 'transform:scaleX(1)'],
-      ['100%', 'transform:scaleX(1)'],
-    ],
-    { ease: 'linear' },
-  );
-  c.css.push('.k-type{transform-origin:right center;transform:scaleX(0)}');
-  c.add(
-    c.text(28, 80, '$', { size: 20, fill: t.accent }),
-    c.text(x0, 80, cmd, { size: 20, weight: 700 }),
-    r(x0 - 1, 58, textWidth(cmd, 20) + 4, 30, 0, t.bg, type),
-  );
-
-  const label = 'Writing objects:';
-  c.add(c.text(28, 124, label, { size: 15, fill: t.muted, cls: `${c.anim('fade')} ${c.d(1.3)}` }));
-  const bx = 28 + textWidth(`${label}  `, 15);
-  const COUNT = 44;
-  const pitch = 20;
-  c.add(emptyGrid(c, 'fb', bx, 110, COUNT, 1, pitch, 15, 3));
-  const pop = c.anim('pop');
-  const barStart = 1.5;
-  for (let i = 0; i < COUNT; i++) {
-    const shade = t.sq[1 + Math.min(3, Math.floor((i / COUNT) * 4))];
-    c.add(r(bx + i * pitch, 110, 15, 15, 3, shade, `${pop} ${c.d(barStart + i * 0.04)}`));
-  }
-  const barEnd = barStart + COUNT * 0.04;
-  c.add(c.text(bx + COUNT * pitch + 8, 124, '100%, done.', { size: 15, fill: t.muted, cls: `${c.anim('fade')} ${c.d(barEnd)}` }));
-  c.add(
-    c.text(28, 156, `To github.com/${config.username}/${config.username}.git`, { size: 15, fill: t.muted, cls: `${c.anim('fade')} ${c.d(barEnd + 0.3)}` }),
-    c.text(28, 186, 'Everything up-to-date', { size: 18, weight: 700, fill: t.accentStrong, cls: `${c.anim('rise')} ${c.d(barEnd + 0.6)}` }),
-  );
   return c;
 }
