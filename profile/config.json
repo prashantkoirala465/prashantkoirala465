@@ -14,7 +14,7 @@
     { "message": "feat: building an early-warning classifier for students at risk of failing", "date": "today" },
     { "message": "learn: ML pipelines with group-aware cross-validation and random forests", "date": "this week" },
     { "message": "ship: yatayat-vision, vehicle tracking and speed checks for Nepal traffic", "date": "Sep 2026" },
-    { "message": "init: first commit on GitHub", "date": "2021" }
+    { "message": "init: first commit on GitHub", "date": "2020" }
   ],
 
   "stack": [
