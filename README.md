@@ -7,12 +7,8 @@
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stack-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/stack-light.svg"><img src="profile/cards/stack-light.svg" width="100%" alt="Stack: TypeScript, JavaScript, Python, Go, C++, C#, Swift, React, Next.js, Three.js, GSAP, Tailwind, Node.js, Django, PostgreSQL, Figma"></picture>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/stats-light.svg"><img src="profile/cards/stats-light.svg" width="49%" alt="GitHub stats: 1180 commits, 34 pull requests, 11 issues, 127 stars, 50 repos"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/stats-light.svg"><img src="profile/cards/stats-light.svg" width="49%" alt="GitHub stats: 1181 commits, 34 pull requests, 11 issues, 127 stars, 50 repos"></picture>
 <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/languages-light.svg"><img src="profile/cards/languages-light.svg" width="49%" alt="Languages: Python 30%, TypeScript 20%, Go 10%, C++ 8%, JavaScript 8%, Other 24%"></picture>
-
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/streak-light.svg"><img src="profile/cards/streak-light.svg" width="100%" alt="4507 contributions in the last year; current streak 2 days, longest streak 17 days"></picture>
-
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/projects-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/projects-light.svg"><img src="profile/cards/projects-light.svg" width="100%" alt="Projects"></picture>
 
 <a href="https://github.com/prashantkoirala465/yatayat-vision"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-1-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/project-1-light.svg"><img src="profile/cards/project-1-light.svg" width="49%" alt="yatayat-vision: Computer vision for Nepal traffic: tracks vehicles, estimates speed, reads plates and flags violations into a review dashboard."></picture></a>
 <a href="https://github.com/prashantkoirala465/the-line-studio"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/project-2-light.svg"><img src="profile/cards/project-2-light.svg" width="49%" alt="the-line-studio: A high-fidelity, animation-heavy Next.js recreation of The Line Studio&#39;s interactive web experience."></picture></a>
@@ -24,7 +20,5 @@
 <a href="https://www.linkedin.com/in/prashantkoirala/"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/link-2-light.svg"><img src="profile/cards/link-2-light.svg" width="23%" alt="LinkedIn: in/prashantkoirala"></picture></a>
 <a href="https://prashantkoirala.info.np"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-3-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/link-3-light.svg"><img src="profile/cards/link-3-light.svg" width="23%" alt="Website: prashantkoirala.info.np"></picture></a>
 <a href="mailto:prashantkoirala465@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-4-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/link-4-light.svg"><img src="profile/cards/link-4-light.svg" width="23%" alt="Email: prashantkoirala465@gmail.com"></picture></a>
-
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/footer-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/footer-light.svg"><img src="profile/cards/footer-light.svg" width="100%" alt="git push origin main: Everything up-to-date"></picture>
 
 </div>
