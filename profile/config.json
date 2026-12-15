@@ -11,9 +11,9 @@
   },
 
   "about": [
-    { "message": "feat: building omarchy-macos, Omarchy's tiling workflow made native for macOS", "date": "today" },
+    { "message": "feat: building an early-warning classifier for students at risk of failing", "date": "today" },
     { "message": "learn: ML pipelines with group-aware cross-validation and random forests", "date": "this week" },
-    { "message": "ship: omarchy, my one-command Omarchy setup for Apple Silicon Macs", "date": "last month" },
+    { "message": "ship: yatayat-vision, vehicle tracking and speed checks for Nepal traffic", "date": "Sep 2026" },
     { "message": "init: first commit on GitHub", "date": "2021" }
   ],
 

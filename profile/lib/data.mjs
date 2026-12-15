@@ -92,16 +92,20 @@ export function computeStreaks(days) {
  * @param {Set<string>} exclude  languages listed in config.languages.exclude
  * @returns {Map<string, number>} language name -> weight (any scale; it gets turned into percentages)
  *
- * The default counts raw bytes, which is what GitHub reports. One repo with a
- * committed virtualenv or vendored library can swamp everything else, so you
- * may want to change it.
+ * Raw bytes let one repo with a committed virtualenv or vendored library
+ * swamp everything (one repo made Python 91%). Instead each repo gets one
+ * vote, split by its own language mix, and bigger repos count a little more
+ * on a log scale: a 1 MB repo counts about twice a 1 KB one, not 1000 times.
  */
 export function weighLanguages(repos, exclude) {
   const weights = new Map();
   for (const repo of repos) {
-    for (const { name, size } of repo.languages) {
-      if (exclude.has(name)) continue;
-      weights.set(name, (weights.get(name) ?? 0) + size);
+    const langs = repo.languages.filter((l) => !exclude.has(l.name) && l.size > 0);
+    const total = langs.reduce((s, l) => s + l.size, 0);
+    if (!total) continue;
+    const vote = Math.log10(total + 10);
+    for (const { name, size } of langs) {
+      weights.set(name, (weights.get(name) ?? 0) + (size / total) * vote);
     }
   }
   return weights;
